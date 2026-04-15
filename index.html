@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحتوى المحمي</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f2f5; margin: 0; }
+        .container { background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; width: 300px; }
+        input { width: 80%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; text-align: center; font-size: 1.2rem; }
+        button { width: 85%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        #secretContent { display: none; margin-top: 20px; color: green; font-weight: bold; word-wrap: break-word; }
+        .error { color: red; font-size: 0.8rem; margin-top: 5px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="loginBox">
+    <h2>أدخل الرمز</h2>
+    <input type="password" id="passInput" placeholder="0000" maxlength="4">
+    <button onclick="checkPass()">دخول</button>
+    <p id="errorMsg" class="error">الرمز غير صحيح!</p>
+    
+    <div id="secretContent">
+        <h3>تم الدخول بنجاح!</h3>
+        <p>هذا هو النص السري الذي كنت تبحث عنه.</p>
+    </div>
+</div>
+
+<script>
+    function checkPass() {
+        const pass = document.getElementById('passInput').value;
+        const secret = "1234"; // ده الباسورد اللي هنحاول نخمنه
+        const content = document.getElementById('secretContent');
+        const error = document.getElementById('errorMsg');
+
+        if (pass === secret) {
+            content.style.display = "block";
+            error.style.display = "none";
+        } else {
+            error.style.display = "block";
+            content.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
